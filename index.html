@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sistemas Dinámicos</title>
+  <style>
+    /* === ESTILO GENERAL === */
+    body {
+      margin: 0;
+      height: 100vh;
+      background: radial-gradient(circle at bottom, #001f4d, #000a1f);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Segoe UI', sans-serif;
+      color: white;
+      position: relative;
+    }
+
+    /* === LIENZO DE PARTÍCULAS === */
+    canvas {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+    }
+
+    /* === TÍTULO PRINCIPAL === */
+    .titulo {
+      background-color: #08428C;
+      padding: 15px 80px;
+      border-radius: 30px;
+      font-size: 20px;
+      font-weight: bold;
+      z-index: 2;
+      margin-bottom: 60px;
+      text-align: center;
+    }
+
+    /* === CONTENEDOR DE BOTONES === */
+    .contenedor {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 40px;
+      z-index: 2;
+      width: 80%;
+    }
+
+    /* === BOTONES DE CAPÍTULOS === */
+    .boton {
+      background-color: #08428C;
+      padding: 15px 70px;
+      border-radius: 30px;
+      color: white;
+      text-decoration: none;
+      font-weight: 500;
+      transition: all 0.3s ease;
+    }
+
+    .boton:hover {
+      background-color: #0A59BF;
+      transform: translateY(-3px);
+      box-shadow: 0 0 10px rgba(255, 255, 255, 0.2);
+    }
+
+    /* === SEGUNDA FILA === */
+    .fila2 {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      gap: 60px;
+      margin-top: 30px;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="particulas"></canvas>
+
+  <div class="titulo">Sistemas Dinámicos</div>
+
+  <div class="contenedor">
+    <a href="cap1.html" class="boton">Capítulo 1</a>
+    <a href="cap2.html" class="boton">Capítulo 2</a>
+    <a href="cap3,4 y5.html" class="boton">Capítulo 3, 4 y 5</a>
+  </div>
+
+  <div class="fila2">
+    <div class="contenedor">
+      <a href="cap6.html" class="boton">Capítulo 6</a>
+      <a href="Eso.html" class="boton">Presentacion Expoagronica</a>
+      <a href="cap9,10.html" class="boton">Capítulo 9 y 10</a>
+    </div>
+  </div>
+
+  <script>
+    // === EFECTO DE PARTÍCULAS ===
+    const canvas = document.getElementById('particulas');
+    const ctx = canvas.getContext('2d');
+
+    let particlesArray;
+    const numParticles = 150;
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    class Particle {
+      constructor() {
+        this.x = Math.random() * canvas.width;
+        this.y = Math.random() * canvas.height;
+        this.size = Math.random() * 2;
+        this.speedX = (Math.random() - 0.5) * 0.5;
+        this.speedY = (Math.random() - 0.5) * 0.5;
+      }
+
+      update() {
+        this.x += this.speedX;
+        this.y += this.speedY;
+
+        if (this.x < 0 || this.x > canvas.width) this.speedX *= -1;
+        if (this.y < 0 || this.y > canvas.height) this.speedY *= -1;
+      }
+
+      draw() {
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.6)';
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    function initParticles() {
+      particlesArray = [];
+      for (let i = 0; i < numParticles; i++) {
+        particlesArray.push(new Particle());
+      }
+    }
+
+    function animateParticles() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      for (let i = 0; i < particlesArray.length; i++) {
+        const p = particlesArray[i];
+        p.update();
+        p.draw();
+      }
+      requestAnimationFrame(animateParticles);
+    }
+
+    initParticles();
+    animateParticles();
+  </script>
+</body>
+</html>
+

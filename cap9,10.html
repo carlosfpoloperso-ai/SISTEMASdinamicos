@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Capítulo 1 - Sistemas Dinámicos</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: radial-gradient(circle at bottom, #001f4d, #000a1f);
+      color: white;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+    }
+
+    .contenido {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 40px;
+      gap: 20px;
+    }
+
+    .titulo {
+      background-color: #08428C;
+      padding: 15px 30px;
+      border-radius: 5px;
+      font-weight: bold;
+      text-align: center;
+      max-width: 700px;
+    }
+
+    .seccion {
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 50px;
+      margin-top: 30px;
+    }
+
+    .columna {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .boton {
+      background-color: #08428C;
+      color: white;
+      padding: 10px 30px;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: 500;
+      text-align: center;
+      transition: 0.3s;
+      cursor: pointer;
+    }
+
+    .boton:hover {
+      background-color: #0A59BF;
+      transform: translateY(-3px);
+      box-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+    }
+
+    .caja {
+      background-color: #08428C;
+      width: 230px;
+      height: 200px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      border-radius: 3px;
+      overflow: hidden;
+      padding: 10px;
+      box-sizing: border-box;
+    }
+
+    .caja small {
+      font-size: 13px;
+      line-height: 1.4;
+    }
+
+    .imagen-ajustada {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .fila-botones {
+      display: flex;
+      justify-content: center;
+      gap: 60px;
+      margin-top: 50px;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="particulas"></canvas>
+
+  <div class="contenido">
+    <div class="titulo">
+      Analisis de sistemas dinamicos en el dominio de la frecuencia.<br>
+      Analisis y caracteristicas de la respuesta transitoria y estacionaria de un sistema.
+    </div>
+
+    <div class="seccion">
+      <!-- Columna izquierda -->
+      <div class="columna">
+        <div class="boton">¿Dónde?</div>
+        <div class="caja">
+          <small>Esta actividad se realizo en sala de sistemas con ayuda de la IA, en una parte se investigo como robts y su movimiento dinamico,tambien en una seccion se investigo y se realizo cimulacion de Qubits y mecanica cuantica, de igual manera el maestro nos enseño la tabla de la trasformada de Laplace.</small>
+        </div>
+
+        <div class="boton">¿Cómo?</div>
+        <div class="caja">
+          <small>Todas las actividades fueron hechas tras un preinvestigacion, teniendo ya la idea , se comensaba a ejecutar o a desarrollar la actividad con ayuda del computador.</small>
+        </div>
+
+        <div class="boton">¿Por qué?</div>
+        <div class="caja">
+          <small>Todos los sitemas dependen del tiempo, por lo cual entender para que sirve Laplace y como utilizarla es esencial como ingenieros en mecatronica , por otra parte identificar nuevas tecnologias que salen al mercado nos permite estar actualizados, por parte de los robots, esto permitio saber mas caracteristicas respecto a la dinamica de los robots seleccionados.</small>
+        </div>
+      </div>
+
+      <!-- Columna central -->
+      <div class="columna">
+        <a href="https://drive.google.com/drive/folders/12kqmP4FE3DdIrH_mKms469AYSad8UGeq?usp=sharing" target="_blank" class="boton">Ir a Drive</a>
+      </div>
+
+      <!-- Columna derecha -->
+      <div class="columna">
+        <div class="boton">Robot Ballancing</div>
+        <div class="caja">
+          <img src="Imagenes/H1.png" alt="Actividad sección 1" class="imagen-ajustada">
+        </div>
+
+        <div class="boton">Qubits</div>
+        <div class="caja">
+          <img src="Imagenes/H2.png" alt="Actividad sección 2" class="imagen-ajustada">
+        </div>
+
+        <div class="boton">Ensayo mecanica cuantica</div>
+        <div class="caja">
+          <img src="Imagenes/H3.png" alt="Actividad sección 3" class="imagen-ajustada">
+        </div>
+
+        <!-- 🆕 Cuarta imagen -->
+        <div class="boton">Laplace</div>
+        <div class="caja">
+          <img src="Imagenes/H4.png" alt="Actividad sección 4" class="imagen-ajustada">
+        </div>
+      </div>
+    </div>
+
+    <div class="fila-botones">
+      <a href="index.html" class="boton">Regresar a página de inicio</a>
+    </div>
+  </div>
+
+  <script>
+    // === EFECTO DE PARTÍCULAS ===
+    const canvas = document.getElementById('particulas');
+    const ctx = canvas.getContext('2d');
+    let particlesArray;
+    const numParticles = 150;
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    class Particle {
+      constructor() {
+        this.x = Math.random() * canvas.width;
+        this.y = Math.random() * canvas.height;
+        this.size = Math.random() * 2;
+        this.speedX = (Math.random() - 0.5) * 0.5;
+        this.speedY = (Math.random() - 0.5) * 0.5;
+      }
+      update() {
+        this.x += this.speedX;
+        this.y += this.speedY;
+        if (this.x < 0 || this.x > canvas.width) this.speedX *= -1;
+        if (this.y < 0 || this.y > canvas.height) this.speedY *= -1;
+      }
+      draw() {
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.6)';
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    function initParticles() {
+      particlesArray = [];
+      for (let i = 0; i < numParticles; i++) {
+        particlesArray.push(new Particle());
+      }
+    }
+
+    function animateParticles() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particlesArray.forEach(p => {
+        p.update();
+        p.draw();
+      });
+      requestAnimationFrame(animateParticles);
+    }
+
+    initParticles();
+    animateParticles();
+  </script>
+</body>
+</html>

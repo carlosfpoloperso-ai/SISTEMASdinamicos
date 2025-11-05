@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Capítulo 1 - Sistemas Dinámicos</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: radial-gradient(circle at bottom, #001f4d, #000a1f);
+      color: white;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+    }
+
+    .contenido {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 40px;
+      gap: 20px;
+    }
+
+    .titulo {
+      background-color: #08428C;
+      padding: 15px 30px;
+      border-radius: 5px;
+      font-weight: bold;
+      text-align: center;
+      max-width: 700px;
+    }
+
+    .seccion {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 40px;
+      margin-top: 30px;
+    }
+
+    .columna {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .boton {
+      background-color: #08428C;
+      color: white;
+      padding: 10px 30px;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: 500;
+      text-align: center;
+      transition: 0.3s;
+    }
+
+    .boton:hover {
+      background-color: #0A59BF;
+      transform: translateY(-3px);
+      box-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+    }
+
+    .caja {
+      background-color: #08428C;
+      width: 230px;
+      height: 200px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      border-radius: 3px;
+      overflow: hidden; /* evita que la imagen se salga */
+    }
+
+    .imagen-ajustada {
+      width: 100%;
+      height: 100%;
+      object-fit: contain; /* o usa 'cover' si prefieres que recorte */
+      display: block;
+    }
+
+    .fila-botones {
+      display: flex;
+      justify-content: center;
+      gap: 60px;
+      margin-top: 40px;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="particulas"></canvas>
+
+  <div class="contenido">
+    <div class="titulo">
+      Modelado matemático y a través de software para sistemas mecanicos.
+    </div>
+
+    <div class="seccion">
+      <!-- Columna izquierda -->
+      <div class="columna">
+        <div class="boton">¿Dónde?</div>
+        <div class="caja">
+          <small>Estas secciones se desarrollarón en la salas de sistema , devido a que en estas salas se podia acceder a Matlab, al igual que se utilizo la AI para hacer sistemas mecanicos , como fue el muelle y el pendulo.</small>
+        </div>
+
+        <div class="boton">¿Cómo?</div>
+        <div class="caja">
+          <small>En principio el maestro nos dio una breve explicacion sobre los sistemas de amortiguamiento y Control PID , mediante el uso de la herramienta de Matlab , tambien con el uso de la IA para sacar las variables y las ecuaciones y su modelado en html.</small>
+        </div>
+      </div>
+
+      <!-- Columna central -->
+      <div class="columna">
+        <div class="boton">¿Por qué?</div>
+        <div class="caja">
+          <small>Matlab es una herramienta que te permite entender como sera la respuesta de un sistema mediante graficas o mediante programacion de bloque en Simulink PID</small>
+        </div>
+        <a href="https://drive.google.com/drive/folders/1FbzPRIiWdU0eTTKRNPTb4rNhd0G2SAjl?usp=sharing" target="_blank" class="boton">Ir a Drive</a>
+
+      </div>
+
+      <!-- Columna derecha -->
+      <div class="columna">
+        <div class="boton">Actividad sección 1 Muelle</div>
+        <div class="caja">
+          <img src="Imagenes/P1.png" alt="Actividad sección 1" class="imagen-ajustada">
+        </div>
+
+        <div class="boton">Actividad sección 2 Pendulo</div>
+        <div class="caja">
+          <img src="Imagenes/P2.png" alt="Actividad sección 2" class="imagen-ajustada">
+        </div>
+      </div>
+    </div>
+
+    <div class="fila-botones">
+      <a href="index.html" class="boton">Regresar a página de inicio</a>
+    </div>
+  </div>
+
+  <script>
+    // === EFECTO DE PARTÍCULAS ===
+    const canvas = document.getElementById('particulas');
+    const ctx = canvas.getContext('2d');
+    let particlesArray;
+    const numParticles = 150;
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    class Particle {
+      constructor() {
+        this.x = Math.random() * canvas.width;
+        this.y = Math.random() * canvas.height;
+        this.size = Math.random() * 2;
+        this.speedX = (Math.random() - 0.5) * 0.5;
+        this.speedY = (Math.random() - 0.5) * 0.5;
+      }
+      update() {
+        this.x += this.speedX;
+        this.y += this.speedY;
+        if (this.x < 0 || this.x > canvas.width) this.speedX *= -1;
+        if (this.y < 0 || this.y > canvas.height) this.speedY *= -1;
+      }
+      draw() {
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.6)';
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    function initParticles() {
+      particlesArray = [];
+      for (let i = 0; i < numParticles; i++) {
+        particlesArray.push(new Particle());
+      }
+    }
+
+    function animateParticles() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particlesArray.forEach(p => {
+        p.update();
+        p.draw();
+      });
+      requestAnimationFrame(animateParticles);
+    }
+
+    initParticles();
+    animateParticles();
+  </script>
+</body>
+</html>

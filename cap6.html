@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Capítulo 1 - Sistemas Dinámicos</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: radial-gradient(circle at bottom, #001f4d, #000a1f);
+      color: white;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+    }
+
+    .contenido {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 40px;
+      gap: 20px;
+    }
+
+    .titulo {
+      background-color: #08428C;
+      padding: 15px 30px;
+      border-radius: 5px;
+      font-weight: bold;
+      text-align: center;
+      max-width: 700px;
+    }
+
+    .seccion {
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 50px;
+      margin-top: 30px;
+    }
+
+    .columna {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .boton {
+      background-color: #08428C;
+      color: white;
+      padding: 10px 30px;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: 500;
+      text-align: center;
+      transition: 0.3s;
+      cursor: pointer;
+    }
+
+    .boton:hover {
+      background-color: #0A59BF;
+      transform: translateY(-3px);
+      box-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+    }
+
+    .caja {
+      background-color: #08428C;
+      width: 230px;
+      height: 200px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      border-radius: 3px;
+      overflow: hidden;
+      padding: 10px;
+      box-sizing: border-box;
+    }
+
+    .caja small {
+      font-size: 13px;
+      line-height: 1.4;
+    }
+
+    .imagen-ajustada {
+      width: 100%;
+      height: 100%;
+      object-fit: contain; /* usa 'cover' si quieres que llene el recuadro */
+      display: block;
+    }
+
+    .fila-botones {
+      display: flex;
+      justify-content: center;
+      gap: 60px;
+      margin-top: 50px;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="particulas"></canvas>
+
+  <div class="contenido">
+    <div class="titulo">
+      Modelado matemático y a través de software para sistemas termicos.
+    </div>
+
+    <div class="seccion">
+      <!-- Columna izquierda -->
+      <div class="columna">
+        <div class="boton">¿Dónde?</div>
+        <div class="caja">
+          <small>Atraves de la clase de sistemas dinamicos se realizo un laboratorio en el salon, donde los estudiantes tendrian la oportunidad de poder hacer un control PID , a una planta termica casera con ayuda de Arduino IDE.</small>
+        </div>
+
+        <div class="boton">¿Cómo?</div>
+        <div class="caja">
+          <small>El profe , nos explico muy bien como devia de funcionar el control PID, de la planta termica y tambien nos facilito el esquema electrico dibujado en el tablero, y por nuestra cuenta tendriamos que hacer que ese laboratorio funcionase y lograsemos implementar el control PID.</small>
+        </div>
+
+        <div class="boton">¿Por qué?</div>
+        <div class="caja">
+          <small>El control PID , es una buena herramienta, ya que nos permite automatizar por lo menos el proceso de control de temperatura,por esa razón el laboratorio era importante , ya que nos permitiria entender de manera practica y ayudarnos a pensar de diferente manera , al conocer otro tipo de implementacion en la automatizacion de sistemas.</small>
+        </div>
+      </div>
+
+      <!-- Columna central -->
+      <div class="columna">
+        <a href="https://drive.google.com/drive/folders/1LdlowBxzoJX14CJDXMo5LjK_G3GOLjTG?usp=sharing" target="_blank" class="boton">Ir a Drive</a>
+      </div>
+
+      <!-- Columna derecha -->
+      <div class="columna">
+        <div class="boton">Circuito electrico</div>
+        <div class="caja">
+          <img src="Imagenes/L1.jpeg" alt="Actividad sección 1" class="imagen-ajustada">
+        </div>
+
+        <div class="boton">Grafica PID</div>
+        <div class="caja">
+          <img src="Imagenes/L2.png" alt="Actividad sección 2" class="imagen-ajustada">
+        </div>
+
+        <div class="boton">Codigo Arduino</div>
+        <div class="caja">
+          <img src="Imagenes/L3.png" alt="Actividad sección 3" class="imagen-ajustada">
+        </div>
+      </div>
+    </div>
+
+    <div class="fila-botones">
+      <a href="index.html" class="boton">Regresar a página de inicio</a>
+    </div>
+  </div>
+
+  <script>
+    // === EFECTO DE PARTÍCULAS ===
+    const canvas = document.getElementById('particulas');
+    const ctx = canvas.getContext('2d');
+    let particlesArray;
+    const numParticles = 150;
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    class Particle {
+      constructor() {
+        this.x = Math.random() * canvas.width;
+        this.y = Math.random() * canvas.height;
+        this.size = Math.random() * 2;
+        this.speedX = (Math.random() - 0.5) * 0.5;
+        this.speedY = (Math.random() - 0.5) * 0.5;
+      }
+      update() {
+        this.x += this.speedX;
+        this.y += this.speedY;
+        if (this.x < 0 || this.x > canvas.width) this.speedX *= -1;
+        if (this.y < 0 || this.y > canvas.height) this.speedY *= -1;
+      }
+      draw() {
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.6)';
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    function initParticles() {
+      particlesArray = [];
+      for (let i = 0; i < numParticles; i++) {
+        particlesArray.push(new Particle());
+      }
+    }
+
+    function animateParticles() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particlesArray.forEach(p => {
+        p.update();
+        p.draw();
+      });
+      requestAnimationFrame(animateParticles);
+    }
+
+    initParticles();
+    animateParticles();
+  </script>
+</body>
+</html>
